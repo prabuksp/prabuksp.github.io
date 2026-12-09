@@ -69,7 +69,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      eyebrow="07 · Contact"
+      eyebrow="06 · Contact"
       title={<>Let&apos;s build something <span className="grad-text">production-grade</span>.</>}
       intro="Hiring for an AI platform, cloud platform, agentic AI or forward-deployment role? I'd like to hear about it."
     >

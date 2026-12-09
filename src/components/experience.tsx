@@ -1,6 +1,6 @@
 import { GraduationCap } from "lucide-react";
-import { education, experience, posts } from "@/lib/data";
-import { Reveal, Section, Tag } from "./ui";
+import { education, experience } from "@/lib/data";
+import { Reveal, Section } from "./ui";
 
 export function Experience() {
   return (
@@ -59,35 +59,6 @@ export function Experience() {
           </div>
         </div>
       </Reveal>
-    </Section>
-  );
-}
-
-export function Writing() {
-  return (
-    <Section
-      id="writing"
-      eyebrow="06 · Technical writing"
-      title="Articles I'm planning to publish."
-      intro="Nothing is published yet. These are topics from my day-to-day platform work, and each card will link to the article once it is live."
-    >
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((p, i) => (
-          <li key={p.title}>
-            <Reveal delay={(i % 3) * 0.05} className="h-full">
-              <article className="card h-full p-5">
-                <span className="rounded-full border border-dashed border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
-                  Planned
-                </span>
-                <h3 className="mt-4 font-semibold leading-snug tracking-tight">{p.title}</h3>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
-                </ul>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

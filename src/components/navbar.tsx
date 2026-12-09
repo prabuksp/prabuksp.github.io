@@ -12,7 +12,6 @@ const links = [
   { id: "projects", label: "Projects" },
   { id: "case-studies", label: "Case studies" },
   { id: "experience", label: "Experience" },
-  { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
 

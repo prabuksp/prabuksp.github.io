@@ -581,8 +581,10 @@ export const experience: Job[] = [
     title: "Machine Learning Engineer",
     period: "Apr 2025 — Present",
     current: true,
-    summary: "Owning LLM inference, AI observability, cost optimisation and production GenAI/agentic applications.",
+    summary: "Building a multi-cloud platform, owning LLM inference, AI observability and cost optimisation, and shipping production GenAI/agentic applications.",
     wins: [
+      { metric: "Multi-cloud", text: "building a multi-cloud platform across AWS, GCP and Azure to scale deployments, using Terraform, Kubernetes (EKS/GKE) and CI/CD." },
+      { metric: "Agentic AI", text: "building agentic AI projects end to end — from multi-agent workflows to production deployment on the platform." },
       { metric: "~40%", text: "lower LLM inference cost: KubeRay Serve on EKS with AWS Inferentia vs GPU deployments." },
       { metric: "$36K", text: "annual savings from EC2 Spot, plus 28% from autoscaling and up to 98% from Lambda for batch DAGs." },
       { metric: "AI obs.", text: "built an observability platform (Prometheus, Grafana, Langfuse) centralising telemetry and cost tracking; secured Langfuse and Airflow with Azure AD and RBAC." },
@@ -619,15 +621,3 @@ export const education = {
   detail: "CGPA 8.8 / 10",
   period: "Jun 2019 — Jul 2023",
 };
-
-/* ----------------------------------- Blog ---------------------------------- */
-
-export const posts = [
-  { title: "Deploying LLMs on AWS EKS using KubeRay", tags: ["KubeRay", "EKS", "LLM"] },
-  { title: "Karpenter vs Cluster Autoscaler", tags: ["Kubernetes", "Autoscaling"] },
-  { title: "Building production-grade ML platforms", tags: ["MLOps", "Platform"] },
-  { title: "Kubernetes GPU workload scheduling", tags: ["Kubernetes", "GPU"] },
-  { title: "MLflow and Airflow integration", tags: ["MLflow", "Airflow"] },
-  { title: "Optimising AWS infrastructure costs", tags: ["FinOps", "AWS"] },
-  { title: "Monitoring ML workloads with Prometheus and Grafana", tags: ["Observability"] },
-];

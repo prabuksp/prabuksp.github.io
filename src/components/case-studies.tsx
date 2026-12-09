@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { caseStudies, type Item } from "@/lib/data";
 import { FlowDiagram } from "./flow-diagram";
@@ -14,33 +14,6 @@ function Items({ items, list }: { items: Item[]; list?: boolean }) {
     </ul>
   ) : (
     <div className="space-y-2">{items.map((it, i) => <p key={i}>{it}</p>)}</div>
-  );
-}
-
-function Code({ file, code }: { file: string; code: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="overflow-hidden rounded-xl border border-line bg-[var(--code-bg)]">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <span className="font-mono text-[11px] text-white/50">{file}</span>
-        <button
-          type="button"
-          onClick={async () => {
-            await navigator.clipboard?.writeText(code);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] text-white/60 hover:text-white"
-          aria-label="Copy code"
-        >
-          {copied ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
-          {copied ? "Copied" : "Copy"}
-        </button>
-      </div>
-      <pre className="thin-scroll overflow-x-auto p-4 font-mono text-[12.5px] leading-6 text-white/85">
-        <code>{code}</code>
-      </pre>
-    </div>
   );
 }
 
@@ -70,7 +43,7 @@ export function CaseStudies() {
       id="case-studies"
       eyebrow="04 · Engineering case studies"
       title="How the work was designed, built and debugged."
-      intro="Expand a case study for the problem, architecture, decisions, implementation and results. Code is illustrative."
+      intro="Expand a case study for the problem, architecture, engineering decisions and results."
     >
       <div className="space-y-3">
         {caseStudies.map((c, i) => {
@@ -127,19 +100,14 @@ export function CaseStudies() {
 
                         <Block n={4} title="Engineering decisions"><Items items={c.decisions} list /></Block>
 
-                        <Block n={5} title="Implementation">
-                          <div className="mb-3"><Items items={[c.implementation.text]} /></div>
-                          <Code file={c.implementation.file} code={c.implementation.code} />
-                        </Block>
-
                         <div className={`grid gap-8 ${c.troubleshooting?.length ? "md:grid-cols-2" : ""}`}>
                           {c.troubleshooting?.length ? (
-                            <Block n={6} title="Challenges & troubleshooting"><Items items={c.troubleshooting} list /></Block>
+                            <Block n={5} title="Challenges & troubleshooting"><Items items={c.troubleshooting} list /></Block>
                           ) : null}
-                          <Block n={c.troubleshooting?.length ? 7 : 6} title="Results"><Items items={c.results} list /></Block>
+                          <Block n={c.troubleshooting?.length ? 6 : 5} title="Results"><Items items={c.results} list /></Block>
                         </div>
 
-                        <Block n={c.troubleshooting?.length ? 8 : 7} title="Lessons learned"><Items items={c.lessons} list /></Block>
+                        <Block n={c.troubleshooting?.length ? 7 : 6} title="Lessons learned"><Items items={c.lessons} list /></Block>
                       </div>
                     </motion.div>
                   )}

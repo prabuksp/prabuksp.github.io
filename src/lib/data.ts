@@ -334,7 +334,6 @@ export type CaseStudy = {
   challenge: Item[];
   diagram: Diagram;
   decisions: Item[];
-  implementation: { text: Item; file: string; lang: string; code: string };
   troubleshooting?: Item[];
   results: Item[];
   lessons: Item[];
@@ -365,28 +364,6 @@ export const caseStudies: CaseStudy[] = [
       "Karpenter for node autoscaling instead of statically sized node groups.",
       "Infrastructure as code (Terraform, CDK, CloudFormation) plus Helm and ArgoCD so environments are reproducible.",
     ],
-    implementation: {
-      text: "Platform components are deployed declaratively. An illustrative ArgoCD Application shows the shape of the GitOps approach.",
-      file: "argocd/mlflow.yaml (illustrative)",
-      lang: "yaml",
-      code: `apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: mlflow
-  namespace: argocd
-spec:
-  project: ml-platform
-  source:
-    repoURL: https://github.com/<org>/<platform-repo>
-    path: charts/mlflow
-    helm:
-      valueFiles: [values-prod.yaml]
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: mlflow
-  syncPolicy:
-    automated: { prune: true, selfHeal: true }`,
-    },
     troubleshooting: [
       "Day-to-day troubleshooting of Airflow, MLflow and KubeRay issues across development and production environments.",
     ],
@@ -422,30 +399,6 @@ spec:
       "AWS Inferentia over GPU nodes to lower serving cost.",
       "Ray Serve autoscaling so capacity follows request load.",
     ],
-    implementation: {
-      text: "Serving is described as a RayService custom resource. Illustrative manifest:",
-      file: "rayservice.yaml (illustrative)",
-      lang: "yaml",
-      code: `apiVersion: ray.io/v1
-kind: RayService
-metadata:
-  name: llm-serve
-spec:
-  serveConfigV2: |
-    applications:
-      - name: llm
-        import_path: serve_app:app
-        deployments:
-          - name: LLM
-            autoscaling_config:
-              min_replicas: 1
-              max_replicas: <N>
-  rayClusterConfig:
-    workerGroupSpecs:
-      - groupName: inferentia
-        minReplicas: 1
-        maxReplicas: <N>`,
-    },
     troubleshooting: [
       "Troubleshooting KubeRay issues across development and production.",
     ],
@@ -477,24 +430,6 @@ spec:
       "Autoscaling so capacity tracks demand rather than peak.",
       "AWS Lambda for batch DAGs that do not need a long-running Kubernetes pod.",
     ],
-    implementation: {
-      text: "Spot capacity is expressed through Karpenter. Illustrative NodePool:",
-      file: "nodepool-spot.yaml (illustrative)",
-      lang: "yaml",
-      code: `apiVersion: karpenter.sh/v1
-kind: NodePool
-metadata:
-  name: spot-batch
-spec:
-  template:
-    spec:
-      requirements:
-        - key: karpenter.sh/capacity-type
-          operator: In
-          values: ["spot"]
-  disruption:
-    consolidationPolicy: WhenEmptyOrUnderutilized`,
-    },
     results: [
       "$36K annual savings from EC2 Spot Instances.",
       "28% savings from autoscaling.",
@@ -527,27 +462,6 @@ spec:
       "Human-in-the-loop interrupts at decisions that should not be automated.",
       "Policy-grounded retrieval so answers cite company policy.",
     ],
-    implementation: {
-      text: "The workflow is a graph of specialised nodes. Illustrative skeleton:",
-      file: "graph.py (illustrative)",
-      lang: "python",
-      code: `from langgraph.graph import StateGraph, END
-
-g = StateGraph(State)
-g.add_node("parse", parse_candidate)
-g.add_node("bias_check", bias_check)
-g.add_node("score", score_candidate)
-g.add_node("reflect", reflect_on_score)
-g.add_node("rank", rank_candidates)
-
-g.set_entry_point("parse")
-g.add_edge("parse", "bias_check")
-g.add_edge("bias_check", "score")
-g.add_edge("score", "reflect")
-g.add_conditional_edges("reflect", needs_rescore, {True: "score", False: "rank"})
-g.add_edge("rank", END)
-app = g.compile(interrupt_before=["rank"])  # human decision point`,
-    },
     results: [
       "Deployed to production with streamed execution stages, interview scheduling and policy-grounded search.",
     ],

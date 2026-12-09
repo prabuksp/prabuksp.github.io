@@ -1,32 +1,19 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, Copy, PenLine } from "lucide-react";
+import { Check, ChevronDown, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { caseStudies, type Item } from "@/lib/data";
 import { FlowDiagram } from "./flow-diagram";
 import { Reveal, Section, Tag } from "./ui";
 
 function Items({ items, list }: { items: Item[]; list?: boolean }) {
-  const render = (it: Item, i: number) =>
-    typeof it === "string" ? (
-      <span key={i}>{it}</span>
-    ) : (
-      <span
-        key={i}
-        className="inline-flex items-start gap-2 rounded-lg border border-dashed border-amber-500/50 bg-amber-500/5 px-2.5 py-1.5 text-[13px] text-amber-600 dark:text-amber-300"
-      >
-        <PenLine size={13} className="mt-0.5 shrink-0" aria-hidden />
-        <span><b className="font-semibold">Placeholder:</b> {it.placeholder}</span>
-      </span>
-    );
-
   return list ? (
     <ul className="list-disc space-y-2 pl-5 marker:text-violet">
-      {items.map((it, i) => <li key={i}>{render(it, i)}</li>)}
+      {items.map((it, i) => <li key={i}>{it}</li>)}
     </ul>
   ) : (
-    <div className="space-y-2">{items.map((it, i) => <p key={i}>{render(it, i)}</p>)}</div>
+    <div className="space-y-2">{items.map((it, i) => <p key={i}>{it}</p>)}</div>
   );
 }
 
@@ -83,7 +70,7 @@ export function CaseStudies() {
       id="case-studies"
       eyebrow="04 · Engineering case studies"
       title="How the work was designed, built and debugged."
-      intro="Expand a case study for the problem, architecture, decisions, implementation and results. Code is illustrative; amber placeholders mark details only I can fill in."
+      intro="Expand a case study for the problem, architecture, decisions, implementation and results. Code is illustrative."
     >
       <div className="space-y-3">
         {caseStudies.map((c, i) => {
@@ -145,12 +132,14 @@ export function CaseStudies() {
                           <Code file={c.implementation.file} code={c.implementation.code} />
                         </Block>
 
-                        <div className="grid gap-8 md:grid-cols-2">
-                          <Block n={6} title="Challenges & troubleshooting"><Items items={c.troubleshooting} list /></Block>
-                          <Block n={7} title="Results"><Items items={c.results} list /></Block>
+                        <div className={`grid gap-8 ${c.troubleshooting?.length ? "md:grid-cols-2" : ""}`}>
+                          {c.troubleshooting?.length ? (
+                            <Block n={6} title="Challenges & troubleshooting"><Items items={c.troubleshooting} list /></Block>
+                          ) : null}
+                          <Block n={c.troubleshooting?.length ? 7 : 6} title="Results"><Items items={c.results} list /></Block>
                         </div>
 
-                        <Block n={8} title="Lessons learned"><Items items={c.lessons} list /></Block>
+                        <Block n={c.troubleshooting?.length ? 8 : 7} title="Lessons learned"><Items items={c.lessons} list /></Block>
                       </div>
                     </motion.div>
                   )}

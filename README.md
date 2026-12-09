@@ -13,9 +13,8 @@ npm run build      # static site in ./out
 ## Customise
 
 - All content lives in `src/lib/data.ts` (roles, projects, case studies, experience).
-- Amber **Placeholder** boxes in the case studies mark details only you can add; replace each `ph("...")` entry in `data.ts` with real text.
-- Resumes are in `public/resumes/` (one per role view).
 - `?role=platform|cloud|agentic|forward` on the URL preselects a role view, e.g. for tailored applications.
+- Case-study `troubleshooting` is optional; leave it out and the section is hidden (the rest renumber automatically).
 
 ## Contact form
 

@@ -9,9 +9,7 @@ export const site = {
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
 };
 
-export type Placeholder = { placeholder: string };
-export type Item = string | Placeholder;
-export const ph = (placeholder: string): Placeholder => ({ placeholder });
+export type Item = string;
 
 /* ---------------------------------- Roles --------------------------------- */
 
@@ -337,7 +335,7 @@ export type CaseStudy = {
   diagram: Diagram;
   decisions: Item[];
   implementation: { text: Item; file: string; lang: string; code: string };
-  troubleshooting: Item[];
+  troubleshooting?: Item[];
   results: Item[];
   lessons: Item[];
 };
@@ -391,7 +389,6 @@ spec:
     },
     troubleshooting: [
       "Day-to-day troubleshooting of Airflow, MLflow and KubeRay issues across development and production environments.",
-      ph("Add one concrete incident: symptom → root cause → fix."),
     ],
     results: [
       "200+ production ML pipelines running on a standardised training, deployment and monitoring path.",
@@ -451,11 +448,9 @@ spec:
     },
     troubleshooting: [
       "Troubleshooting KubeRay issues across development and production.",
-      ph("Add details: model compile/cold-start behaviour, scheduling or memory issues you hit on Inferentia."),
     ],
     results: [
       "Approximately 40% lower inference cost versus GPU deployments.",
-      ph("Add throughput / latency figures if you want to publish them."),
     ],
     lessons: [
       "Hardware choice is an architecture decision: benchmark cost per request, not just raw speed.",
@@ -500,7 +495,6 @@ spec:
   disruption:
     consolidationPolicy: WhenEmptyOrUnderutilized`,
     },
-    troubleshooting: [ph("Add how you handled Spot interruptions and which workloads you kept on On-Demand.")],
     results: [
       "$36K annual savings from EC2 Spot Instances.",
       "28% savings from autoscaling.",
@@ -554,10 +548,8 @@ g.add_conditional_edges("reflect", needs_rescore, {True: "score", False: "rank"}
 g.add_edge("rank", END)
 app = g.compile(interrupt_before=["rank"])  # human decision point`,
     },
-    troubleshooting: [ph("Add one agent failure mode you debugged (e.g. loops, tool errors) and how you fixed it.")],
     results: [
       "Deployed to production with streamed execution stages, interview scheduling and policy-grounded search.",
-      ph("Add adoption numbers if you can share them."),
     ],
     lessons: [
       "Explicit graphs beat free-form agent loops when you need to debug and audit behaviour.",

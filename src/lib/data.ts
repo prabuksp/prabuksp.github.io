@@ -37,7 +37,7 @@ export const roles: Role[] = [
       "Building scalable AI infrastructure.",
       "Engineering production-ready ML platforms.",
     ],
-    sub: "I build, deploy and operate AI systems on AWS and Kubernetes — an EKS ML platform serving 200+ production pipelines, LLM inference on KubeRay Serve and AWS Inferentia, and the observability and cost governance that keeps it all reliable.",
+    sub: "I build, deploy and operate AI systems on AWS and Kubernetes — an EKS ML platform serving 200+ production pipelines, a multi-cloud platform across AWS, GCP and Azure for scaling deployments, LLM inference on KubeRay Serve and AWS Inferentia, and the observability and cost governance that keeps it all reliable.",
     resume: "resumes/ai-platform-mlops.pdf",
     resumeName: "Prabu-K-AI-Platform-MLOps-Engineer-Resume.pdf",
     terminal: {
@@ -56,7 +56,7 @@ export const roles: Role[] = [
       "Automating cloud platforms.",
       "Shipping reliable Kubernetes infrastructure.",
     ],
-    sub: "Cloud and ML platform engineer focused on infrastructure automation, CI/CD and operating Kubernetes workloads — Terraform, CDK and CloudFormation on AWS, Azure and GKE, with monitoring, production troubleshooting and access controls built in.",
+    sub: "Cloud and ML platform engineer focused on infrastructure automation, CI/CD and operating Kubernetes workloads — building a multi-cloud platform across AWS, GCP and Azure to scale deployments, with Terraform, CDK and CloudFormation, monitoring, production troubleshooting and access controls built in.",
     resume: "resumes/cloud-platform.pdf",
     resumeName: "Prabu-K-Cloud-Platform-Automation-Engineer-Resume.pdf",
     terminal: {
@@ -565,7 +565,7 @@ export type Job = {
   period: string;
   current?: boolean;
   summary: string;
-  wins: { metric?: string; text: string }[];
+  wins: { metric?: string; text: string; roles?: RoleId[] }[];
 };
 
 export const experience: Job[] = [
@@ -575,7 +575,7 @@ export const experience: Job[] = [
     current: true,
     summary: "Building a multi-cloud platform, owning LLM inference, AI observability and cost optimisation, and shipping production GenAI/agentic applications.",
     wins: [
-      { metric: "Multi-cloud", text: "building a multi-cloud platform across AWS, GCP and Azure to scale deployments, using Terraform, Kubernetes (EKS/GKE) and CI/CD." },
+      { metric: "Multi-cloud", roles: ["platform", "cloud"], text: "building a multi-cloud platform across AWS, GCP and Azure to scale deployments, using Terraform, Kubernetes (EKS/GKE) and CI/CD." },
       { metric: "Agentic AI", text: "building agentic AI projects end to end — from multi-agent workflows to production deployment on the platform." },
       { metric: "~40%", text: "lower LLM inference cost: KubeRay Serve on EKS with AWS Inferentia vs GPU deployments." },
       { metric: "$36K", text: "annual savings from EC2 Spot, plus 28% from autoscaling and up to 98% from Lambda for batch DAGs." },

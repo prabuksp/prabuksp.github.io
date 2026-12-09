@@ -1,8 +1,12 @@
+"use client";
+
 import { GraduationCap } from "lucide-react";
 import { education, experience } from "@/lib/data";
+import { useRole } from "./providers";
 import { Reveal, Section } from "./ui";
 
 export function Experience() {
+  const { role } = useRole();
   return (
     <Section
       id="experience"
@@ -32,7 +36,7 @@ export function Experience() {
               <p className="mt-1 text-sm text-muted">Anko GCC · Bangalore — {job.summary}</p>
 
               <ul className="mt-5 space-y-3">
-                {job.wins.map((w, i) => (
+                {job.wins.filter((w) => !w.roles || w.roles.includes(role.id)).map((w, i) => (
                   <li key={i} className="grid gap-x-4 gap-y-1 text-sm leading-relaxed sm:grid-cols-[9.5rem_1fr]">
                     {w.metric ? (
                       <span className="grad-text font-semibold">{w.metric}</span>

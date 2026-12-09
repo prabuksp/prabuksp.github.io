@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Download, MapPin, Briefcase, Mail, Radio } from "lucide-react";
+import { ArrowRight, Download, MapPin, Mail, Radio } from "lucide-react";
 import { roles, stats } from "@/lib/data";
 import { asset } from "@/lib/utils";
 import { useRole } from "./providers";
+import { Avatar } from "./avatar";
 import { Terminal } from "./terminal";
 
 export function Hero() {
@@ -20,7 +21,15 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted">
+          <div className="flex items-center gap-4">
+            <Avatar size={64} />
+            <div>
+              <p className="text-lg font-semibold leading-tight tracking-tight">Prabu K</p>
+              <p className="mt-0.5 text-sm text-muted">{role.title} · Bangalore, India</p>
+            </div>
+          </div>
+
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted">
             <Radio size={12} className="text-cyan" aria-hidden />
             Currently building production ML &amp; GenAI infrastructure
           </div>
@@ -64,7 +73,6 @@ export function Hero() {
           </p>
 
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            <li className="flex items-center gap-2"><Briefcase size={14} aria-hidden /> {role.title}</li>
             <li className="flex items-center gap-2"><span className="font-mono text-cyan">2022→</span> Anko GCC</li>
             <li className="flex items-center gap-2"><MapPin size={14} aria-hidden /> Bangalore, India</li>
           </ul>
